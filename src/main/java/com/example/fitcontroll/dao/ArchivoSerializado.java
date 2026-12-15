@@ -18,7 +18,7 @@ public class ArchivoSerializado<T> {
         this.archivo = new File(nombreArchivo);
     }
 
-    List<T> leer() throws ersistenciaException {
+    List<T> leer() throws PersistenciaException {
         if (!archivo.exists()) {
             return new ArrayList<>();
 
