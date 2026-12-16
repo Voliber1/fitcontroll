@@ -5,13 +5,13 @@ import java.util.Objects;
 
 public class Socio implements Serializable {
 
-    private static final long serialVersionUID;
+    private static final long serialVersionUID = 1L;
 
     private final String rut;
     private String nombre;
     private String telefono;
 
-    public socio(String rut, String nombre, String telefono) {
+    public Socio(String rut, String nombre, String telefono) {
         this.rut = Validador.rut(rut);
         setNombre(nombre);
         setTelefono(telefono);

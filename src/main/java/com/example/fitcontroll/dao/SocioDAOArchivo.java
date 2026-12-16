@@ -1,13 +1,15 @@
 package com.example.fitcontroll.dao;
 
+import com.example.fitcontroll.model.Socio;
+
 import java.util.List;
 
 public class SocioDAOArchivo implements SocioDAO {
 
-    private class  SpcopDAOArchivo<Socio> archuvi=new ArchivoSerializado<>(nombreArchivo:"socios.dat);
+    private final  ArchivoSerializado<Socio> archivo =new ArchivoSerializado<>("socios.dat");
 
     @Override
-    public List<Socio> obtenerTodos() thorws PersistenciaException{
+    public List<Socio> obtenerTodos() throws PersistenciaException{
         return archivo.leer();
 
     }
