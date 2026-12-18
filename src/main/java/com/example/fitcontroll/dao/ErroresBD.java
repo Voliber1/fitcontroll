@@ -9,7 +9,7 @@ final class ErroresBD {
 
 
     }
-    static PersistenciaException traducir(String operacion Exception causa){
+    static PersistenciaException traducir(String operacion, Exception causa){
         String detalle = "Revisa los datos ingresados.";
         if (causa instanceof SQLException sql) {
             String estado = sql.getSQLState() == null ? "" : sql.getSQLState();
