@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+        <?import javafx.geometry.Insets?>
+        <?import javafx.scene.control.Button?>
+        <?import javafx.scene.control.CheckBox?>
+        <?import javafx.scene.control.ComboBox?>
+        <?import javafx.scene.control.Label?>
+        <?import javafx.scene.control.RadioButton?>
+        <?import javafx.scene.control.TextField?>
+        <?import javafx.scene.control.ToggleGroup?>
+        <?import javafx.scene.layout.GridPane?>
+        <?import javafx.scene.layout.HBox?>
+        <?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.fitcontroll.controller.FormularioController"
+      spacing="12" styleClass="formulario" prefWidth="520">
+<padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+
+<fx:define>
+    <ToggleGroup fx:id="grupoSocio"/>
+</fx:define>
+
+<Label fx:id="lblTitulo" text="Nueva membresía" styleClass="titulo-formulario"/>
+
+<Label text="Datos de la membresía" styleClass="seccion"/>
+<GridPane hgap="10" vgap="8">
+    <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+    <ComboBox fx:id="cmbTipo" prefWidth="260" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+    <Label text="Código" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtCodigo" promptText="FC-0001" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+    <Label text="Duración (meses)" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtDuracion" promptText="1 a 12" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+    <Label text="Estado" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+    <ComboBox fx:id="cmbEstado" prefWidth="260" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+</GridPane>
+
+<Label text="Socio" styleClass="seccion"/>
+<HBox spacing="16">
+    <RadioButton fx:id="rbSocioExistente" text="Socio registrado" toggleGroup="$grupoSocio" selected="true"/>
+    <RadioButton fx:id="rbSocioNuevo" text="Registrar socio nuevo" toggleGroup="$grupoSocio"/>
+</HBox>
+<ComboBox fx:id="cmbSocio" prefWidth="380" promptText="Selecciona un socio"/>
+<GridPane fx:id="panelSocioNuevo" hgap="10" vgap="8">
+    <Label text="RUT" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtRut" promptText="12345678-5" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+    <Label text="Nombre" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtNombre" promptText="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    <Label text="Teléfono" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtTelefono" promptText="912345678" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+</GridPane>
+
+<Label text="Datos del tipo" styleClass="seccion"/>
+<GridPane fx:id="panelMusculacion" hgap="10" vgap="8" styleClass="panel-tipo">
+    <Label text="Horario" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+    <ComboBox fx:id="cmbHorario" prefWidth="200" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+    <CheckBox fx:id="chkCasillero" text="Con casillero" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+</GridPane>
+<GridPane fx:id="panelClases" hgap="10" vgap="8" styleClass="panel-tipo">
+    <Label text="Disciplina" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+    <ComboBox fx:id="cmbDisciplina" prefWidth="200" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+    <Label text="Clases por semana" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtClases" promptText="1 a 5" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+</GridPane>
+<GridPane fx:id="panelPersonal" hgap="10" vgap="8" styleClass="panel-tipo">
+    <Label text="Sesiones al mes" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+    <TextField fx:id="txtSesiones" promptText="4 a 20" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+    <Label text="Nivel" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+    <ComboBox fx:id="cmbNivel" prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+</GridPane>
+
+<Label fx:id="lblError" styleClass="error" wrapText="true"/>
+
+<HBox spacing="10" alignment="CENTER_RIGHT">
+    <Button text="Cancelar" onAction="#onCancelar" cancelButton="true"/>
+    <Button fx:id="btnGuardar" text="Registrar" onAction="#onGuardar"
+            styleClass="boton-primario" defaultButton="true"/>
+</HBox>
+</VBox>

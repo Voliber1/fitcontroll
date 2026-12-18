@@ -1,6 +1,6 @@
 package com.example.fitcontroll.dao;
 
-import com.example.fitcontroll.Conexion.ConexionDB;
+import com.example.fitcontroll.conexion.ConexionBD;
 import com.example.fitcontroll.model.Socio;
 
 import java.sql.Connection;
@@ -10,7 +10,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SocioDAOysql implements SocioDAO {
+public class SocioDAOMysql implements SocioDAO {
     private static final String SQL_LISTAR =
             "SELECT rut, nombre, telefono FROM socio ORDER BY nombre";
     private static final String SQL_INSERTAR =
